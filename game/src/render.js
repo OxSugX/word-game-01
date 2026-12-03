@@ -234,6 +234,9 @@ export function createRenderer(canvas) {
     text('SCORE', HUD_X, y, 15, PALETTE.muted, 'left', '700 ');
     text(String(state.score), HUD_X, y + 40, 44, PALETTE.accent, 'left', '800 ');
     y += 62;
+    // Last three words found, most recent first, right under the score.
+    text(state.recentWords.length > 0 ? state.recentWords.join('  ·  ') : '—', HUD_X, y, 17, state.recentWords.length > 0 ? PALETTE.wordGlow : PALETTE.muted, 'left', '700 ');
+    y += 28;
     text(`LEVEL ${state.level}`, HUD_X, y, 22, PALETTE.text, 'left', '700 ');
     text(`words to next level: ${Math.max(0, 4 - (state.wordsFound % 4))}`, HUD_X + 130, y, 15, PALETTE.muted, 'left');
     y += 34;

@@ -34,6 +34,8 @@ export function createWorld(random) {
     wordsFound: 0,
     lastWord: '',
     lastPoints: 0,
+    /** The last three words cleared, most recent first, for the HUD ticker. */
+    recentWords: [],
     bestWord: '',
     clear: null,
     /** Chain clears: words cleared by one drop plus the words the settle then forms. */
@@ -80,6 +82,7 @@ export function createWorld(random) {
     state.wordsFound = 0;
     state.lastWord = '';
     state.lastPoints = 0;
+    state.recentWords = [];
     state.bestWord = '';
     state.clear = null;
     state.chain = 0;
@@ -131,6 +134,7 @@ export function createWorld(random) {
     state.wordsFound += words.length;
     state.lastWord = words.map((w) => w.word).join(' + ');
     state.lastPoints = points;
+    state.recentWords = [...words.map((w) => w.word), ...state.recentWords].slice(0, 3);
     if (words.some((w) => w.length > (state.bestWord?.length ?? 0))) {
       state.bestWord = words.reduce((a, b) => (b.length > a.length ? b : a), words[0]).word;
     }

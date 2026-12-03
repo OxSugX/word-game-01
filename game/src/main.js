@@ -54,6 +54,7 @@ function snapshot(screen) {
     wordsFound: state.wordsFound,
     lastWord: state.lastWord,
     lastPoints: state.lastPoints,
+    recentWords: state.recentWords,
     bestWord: state.bestWord,
     over: state.over,
     tile: state.tile ? { letter: state.tile.letter, col: state.tile.col, row: state.tile.row, golden: state.tile.golden } : null,
