@@ -336,6 +336,23 @@ export function createRenderer(canvas) {
     }
     context.fillStyle = 'rgba(12, 8, 24, 0.55)';
     context.fillRect(0, 0, FIELD.width, FIELD.height);
+    // Dark scrim behind the rules, twist and controls: the muted text must stay
+    // readable over the bright waterfall art. Layout and wording are unchanged.
+    // The block runs from the first rule line (baseline 200) to the last control
+    // line (baseline 398); the scrim is measured from the real text widths.
+    const scrimLines = [
+      ...TITLE_LINES.map((line) => ({ line, size: 21, weight: '' })),
+      { line: TWIST_LINE, size: 20, weight: '800 ' },
+      ...CONTROL_LINES.map((line) => ({ line, size: 18, weight: '' })),
+    ];
+    let scrimWidth = 0;
+    for (const entry of scrimLines) {
+      context.font = `${entry.weight}${entry.size}px ${FONT}`;
+      scrimWidth = Math.max(scrimWidth, context.measureText(entry.line).width);
+    }
+    roundRect(FIELD.width / 2 - scrimWidth / 2 - 24, 165, scrimWidth + 48, 241, 16);
+    context.fillStyle = 'rgba(8, 4, 18, 0.62)';
+    context.fill();
     // Mascot at the right, letters raining behind the panel.
     if (images.mascot.complete && images.mascot.naturalWidth > 0) {
       context.save();

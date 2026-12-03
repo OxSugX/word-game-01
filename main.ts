@@ -2,10 +2,12 @@
 //
 // Copies game/ and screenshots/ from beside this file to /output and writes
 // /output/dossier.json with buildDossier from the vendored make.fun library.
-// Deterministic: entries are walked in sorted order, every directory under
-// /output is chmod 0755 the moment it is created (the grader reads folders
-// while the program runs), every file is chmod 0644, and no timestamp or
-// random value ever reaches /output — two runs write identical bytes.
+// Deterministic: entries are walked in sorted order, every directory created
+// UNDER /output is chmod 0755 the moment it is created (the grader reads
+// folders while the program runs), every file is chmod 0644, and no timestamp
+// or random value ever reaches /output — two runs write identical bytes.
+// /output itself is never chmodded, mkdir'd, removed or renamed: the grader
+// owns it (EPERM as uid 65534 if it is touched).
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
